@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <center>
+        <VBox alignment="CENTER" spacing="20" style="-fx-padding: 40;">
+            <Label text="Dashboard Loaded" style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+            <Label text="This is a clean fallback dashboard view." style="-fx-font-size: 14;"/>
+        </VBox>
+    </center>
+</BorderPane>

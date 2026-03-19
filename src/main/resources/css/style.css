@@ -1,0 +1,129 @@
+/* Global Styles */
+* {
+    -fx-font-family: "Segoe UI", "Arial";
+}
+
+/* Button Styling */
+Button {
+    -fx-padding: 10px 20px;
+    -fx-font-size: 13px;
+    -fx-border-radius: 4px;
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s ease;
+}
+
+Button:hover {
+    -fx-opacity: 0.9;
+}
+
+Button:pressed {
+    -fx-opacity: 0.8;
+}
+
+/* Text Input Styling */
+TextField, PasswordField {
+    -fx-padding: 10px;
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1;
+    -fx-border-radius: 4px;
+    -fx-font-size: 13px;
+}
+
+TextField:focused, PasswordField:focused {
+    -fx-border-color: #3498db;
+    -fx-border-width: 2;
+}
+
+/* TextArea Styling */
+TextArea {
+    -fx-padding: 10px;
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1;
+    -fx-border-radius: 4px;
+    -fx-font-size: 13px;
+    -fx-control-inner-background: #ffffff;
+}
+
+TextArea:focused {
+    -fx-border-color: #3498db;
+    -fx-border-width: 2;
+}
+
+/* Label Styling */
+Label {
+    -fx-text-fill: #333333;
+}
+
+/* TableView Styling */
+TableView {
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1;
+}
+
+TableView .column-header {
+    -fx-background-color: #34495e;
+    -fx-text-fill: white;
+}
+
+TableView .column-header-background {
+    -fx-background-color: #34495e;
+}
+
+/* ListView Styling */
+ListView {
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1;
+}
+
+ListView .list-cell:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+/* ComboBox Styling */
+ComboBox {
+    -fx-padding: 8px;
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1;
+    -fx-border-radius: 4px;
+}
+
+/* Separator */
+Separator {
+    -fx-padding: 10px 0;
+}
+
+/* VBox and HBox */
+VBox, HBox {
+    -fx-spacing: 10;
+}
+
+/* Alert Styling */
+.dialog-pane {
+    -fx-background-color: #f5f5f5;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #34495e;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: white;
+}
+
+/* Color Classes */
+.success {
+    -fx-text-fill: #27ae60;
+}
+
+.error {
+    -fx-text-fill: #e74c3c;
+}
+
+.warning {
+    -fx-text-fill: #f39c12;
+}
+
+.info {
+    -fx-text-fill: #3498db;
+}

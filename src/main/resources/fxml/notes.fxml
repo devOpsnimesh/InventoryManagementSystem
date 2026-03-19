@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.toyfactory.controller.NotesController">
+    
+    <!-- Top Bar -->
+    <top>
+        <HBox style="-fx-background-color: #34495e; -fx-padding: 10;">
+            <Label text="Notes Management" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="← Back" onAction="#goBack" style="-fx-padding: 8; -fx-font-size: 12;"/>
+        </HBox>
+    </top>
+    
+    <!-- Left Panel: Notes List -->
+    <left>
+        <VBox style="-fx-padding: 20; -fx-spacing: 10; -fx-border-color: #bdc3c7; -fx-border-width: 0 1 0 0; -fx-min-width: 250;">
+            <Label text="Notes List" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+            
+            <ListView fx:id="notesList" onMouseClicked="#selectNote" VBox.vgrow="ALWAYS"/>
+            
+            <Button text="Delete Note" onAction="#deleteNote" style="-fx-padding: 10; -fx-font-size: 12; -fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+        </VBox>
+    </left>
+    
+    <!-- Right Panel: Add/Edit Note -->
+    <center>
+        <VBox style="-fx-padding: 20; -fx-spacing: 10;">
+            <Label text="Create / Edit Note" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+            
+            <Label text="Title" style="-fx-font-size: 12;"/>
+            <TextField fx:id="titleField" promptText="Enter note title"/>
+            
+            <Label text="Content" style="-fx-font-size: 12;"/>
+            <TextArea fx:id="contentArea" promptText="Enter note content" wrapText="true" VBox.vgrow="ALWAYS"/>
+            
+            <Label fx:id="selectedNoteContent" text="" style="-fx-font-size: 10; -fx-text-fill: #7f8c8d;"/>
+            
+            <Button text="Add Note" onAction="#addNote" style="-fx-padding: 10; -fx-font-size: 12; -fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+        </VBox>
+    </center>
+</BorderPane>

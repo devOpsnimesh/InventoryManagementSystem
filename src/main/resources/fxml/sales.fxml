@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.toyfactory.controller.SalesController">
+    
+    <!-- Top Bar -->
+    <top>
+        <HBox style="-fx-background-color: #34495e; -fx-padding: 10;">
+            <Label text="Sales Management" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="← Back" onAction="#goBack" style="-fx-padding: 8; -fx-font-size: 12;"/>
+        </HBox>
+    </top>
+    
+    <!-- Left Panel: Record Sale / Cart -->
+    <left>
+        <VBox style="-fx-padding: 20; -fx-spacing: 10; -fx-border-color: #bdc3c7; -fx-border-width: 0 1 0 0; -fx-min-width: 360;">
+            <Label text="Record New Sale" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+
+            <Label text="Item Name" style="-fx-font-size: 12;"/>
+            <ComboBox fx:id="itemCombo" editable="true" promptText="Select or type item name"/>
+
+            <Label text="Unit Price" style="-fx-font-size: 12;"/>
+            <TextField fx:id="unitPriceField" promptText="Enter unit price"/>
+
+            <Label text="Quantity" style="-fx-font-size: 12;"/>
+            <TextField fx:id="quantityField" promptText="Enter quantity"/>
+
+            <Button fx:id="addToCartButton" text="Add to Cart" onAction="#addToCart" style="-fx-padding: 10; -fx-font-size: 12; -fx-background-color: #3498db; -fx-text-fill: white;"/>
+
+            <Label text="Cart" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+            <TableView fx:id="cartTable" prefHeight="200" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="cartProductColumn" text="Product" prefWidth="140"/>
+                    <TableColumn fx:id="cartQuantityColumn" text="Qty" prefWidth="60"/>
+                    <TableColumn fx:id="cartUnitPriceColumn" text="Unit Price" prefWidth="100"/>
+                    <TableColumn fx:id="cartSubtotalColumn" text="Subtotal" prefWidth="100"/>
+                </columns>
+            </TableView>
+
+            <Button fx:id="removeCartItemButton" text="Remove Selected" onAction="#removeCartItem" style="-fx-padding: 8; -fx-font-size: 12;"/>
+
+            <Separator/>
+
+            <Label text="Discount" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+            <HBox spacing="10">
+                <Label text="\%" style="-fx-font-size: 12;"/>
+                <TextField fx:id="discountPercentField" promptText="Discount %" prefWidth="80"/>
+                <Label text="Rs." style="-fx-font-size: 12;"/>
+                <TextField fx:id="discountRupeesField" promptText="Discount Rs." prefWidth="80"/>
+            </HBox>
+
+            <Label fx:id="totalLabel" text="Total: Rs. 0" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+            <Button fx:id="completeSaleButton" text="Complete Sale" onAction="#completeSale" style="-fx-padding: 10; -fx-font-size: 12; -fx-background-color: #27ae60; -fx-text-fill: white;"/>
+        </VBox>
+    </left>
+    
+    <!-- Right Panel: Sales History -->
+    <center>
+        <VBox style="-fx-padding: 20; -fx-spacing: 10;">
+            <Label text="Sales History" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+            <TableView fx:id="salesTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="saleIdColumn" text="Sale ID" prefWidth="70"/>
+                    <TableColumn fx:id="saleItemCountColumn" text="# Items" prefWidth="70"/>
+                    <TableColumn fx:id="saleProductsColumn" text="Products" prefWidth="200"/>
+                    <TableColumn fx:id="saleTotalColumn" text="Total" prefWidth="100"/>
+                    <TableColumn fx:id="saleDiscountColumn" text="Discount" prefWidth="120"/>
+                    <TableColumn fx:id="saleDateColumn" text="Date" prefWidth="150"/>
+                    <TableColumn fx:id="saleDetailsColumn" text="Details" prefWidth="80"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
